@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PROOFY — Show your skills. Prove your value.">
+  <title>PROOFY — Skill Development Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">P</span><span>PROOFY</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Bosh sahifa</button>
+        <button class="nav-link" data-page="challenges"><span>◈</span> Topshiriqlar <i id="challengeCount">4</i></button>
+        <button class="nav-link" data-page="portfolio"><span>▧</span> Portfolio</button>
+        <button class="nav-link" data-page="passport"><span>◇</span> Skill Passport</button>
+        <button class="nav-link" data-page="roadmap"><span>⌁</span> Rivojlanish rejasi</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>O‘sishda davom et!</b><p>Har bir topshiriq seni maqsadingga yaqinlashtiradi.</p></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Sozlamalar</button>
+        <div class="user-mini"><div class="avatar">NA</div><div><b id="sideName">Nematullo</b><small>Free account</small></div><button id="editProfile" title="Profilni tahrirlash">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageName">Bosh sahifa</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="online-label">Demo rejim</span><button class="icon-btn" id="themeToggle" title="Rang rejimi">◐</button><div class="avatar small">NA</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">DUSHANBA, 30-NOYABR</div><h1>Xush kelibsan, <span id="welcomeName">Nematullo</span>! <span class="wave">✦</span></h1><p class="muted">Bugun qobiliyatingni yana bir pog‘ona rivojlantir.</p></div><button class="primary-btn" data-go="challenges">+ Topshiriqni boshlash</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Umumiy rivojlanish</span><span class="stat-icon purple">↗</span></div><strong id="overallProgress">38%</strong><div class="progress"><span id="overallBar" style="width:38%"></span></div><small>Oldingi haftaga nisbatan +8%</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Bajarilgan topshiriqlar</span><span class="stat-icon blue">✓</span></div><strong id="completedCount">3</strong><small class="positive">+1 yangi natija</small><small>Jami amaliy mashqlar</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Portfolio loyihalari</span><span class="stat-icon orange">▧</span></div><strong id="projectCount">2</strong><small>O‘z ishlaringni namoyish et</small><button class="text-btn" data-go="portfolio">Portfolio ochish →</button></article>
+          <article class="stat-card"><div class="stat-top"><span>Faol yo‘nalish</span><span class="stat-icon green">⌘</span></div><strong class="career-value">Frontend</strong><small>Developer · Beginner</small><button class="text-btn" data-go="roadmap">Rejani ko‘rish →</button></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Ko‘nikmalar rivoji</h2><p class="muted">Tanlangan yo‘nalish bo‘yicha holating</p></div><span class="pill">Frontend</span></div>
+            <div class="skill-list" id="skillList"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Haftalik faollik</h2><p class="muted">So‘nggi 7 kun</p></div><span class="muted">Bu hafta</span></div>
+            <div class="activity-chart"><div class="chart-y"><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div><div class="bars"><div class="bar-col"><i style="height:35%"></i><small Du</small></div><div class="bar-col"><i style="height:70%"></i><small Se</small></div><div class="bar-col"><i style="height:45%"></i><small Cho</small></div><div class="bar-col"><i style="height:90%"></i><small Pay</small></div><div class="bar-col"><i style="height:55%"></i><small Ju</small></div><div class="bar-col"><i style="height:20%"></i><small Sha</small></div><div class="bar-col"><i style="height:12%"></i><small Ya</small></div></div></div>
+          </article>
+        </div>
+        <article class="panel challenge-panel"><div class="panel-heading"><div><h2>Senga tavsiya etiladi</h2><p class="muted">Keyingi qadam uchun amaliy topshiriqlar</p></div><button class="text-btn" data-go="challenges">Barchasini ko‘r →</button></div><div class="recommended" id="recommendedList"></div></article>
+      </section>
+
+      <section class="page" id="page-challenges">
+        <div class="page-title-row"><div><div class="eyebrow">AMALIY TAJRIBA</div><h1>Topshiriqlar markazi</h1><p class="muted">Bilimingni amalda ko‘rsat va yangi ko‘nikmalarni rivojlantir.</p></div><select id="levelFilter" class="select"><option value="all">Barcha darajalar</option><option value="Boshlang‘ich">Boshlang‘ich</option><option value="O‘rta">O‘rta</option><option value="Yuqori">Yuqori</option></select></div>
+        <div class="filter-row"><button class="filter-chip active" data-filter="all">Barchasi</button><button class="filter-chip" data-filter="open">Ochiq</button><button class="filter-chip" data-filter="done">Bajarilgan</button></div>
+        <div class="challenge-grid" id="challengeGrid"></div>
+      </section>
+
+      <section class="page" id="page-portfolio">
+        <div class="page-title-row"><div><div class="eyebrow">ISH NAMUNALARI</div><h1>Mening portfolioim</h1><p class="muted">Loyihalaringni jamla va boshqalarga ko‘rsat.</p></div><button class="primary-btn" id="addProject">+ Loyiha qo‘shish</button></div>
+        <div class="portfolio-banner"><div><span class="eyebrow light">SHAXSIY PORTFOLIO</span><h2>Har bir loyiha — yangi imkoniyat.</h2><p>Ishlaringni tartibli namoyish et va o‘sishingni kuzat.</p></div><div class="banner-symbol">P.</div></div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </section>
+
+      <section class="page" id="page-passport">
+        <div class="page-title-row"><div><div class="eyebrow">RAQAMLI PROFIL</div><h1>Skill Passport</h1><p class="muted">Ko‘nikmalaring, amaliy natijalaring va yutuqlaring bir joyda.</p></div><button class="secondary-btn" id="copyPassport">↗ Profil havolasini nusxalash</button></div>
+        <article class="passport-card"><div class="passport-head"><div class="avatar large">NA</div><div><span class="verified-label">● DEMO PROFIL</span><h2 id="passportName">Nematullo Abduvaliyev</h2><p>Frontend Developer · Beginner</p><small>O‘zbekiston</small></div><div class="passport-score"><strong id="passportScore">38</strong><span>Rivojlanish balli</span></div></div><div class="passport-divider"></div><h3>Ko‘nikmalar</h3><div id="passportSkills" class="passport-skills"></div><div class="passport-note">Bu demo profil. Ko‘nikmalar hozircha foydalanuvchi kiritgan va demo ma’lumotlardan iborat; mustaqil sertifikat yoki ish beruvchi tasdig‘i hisoblanmaydi.</div></article>
+      </section>
+
+      <section class="page" id="page-roadmap">
+        <div class="page-title-row"><div><div class="eyebrow">SENING KEYINGI QADAMLARING</div><h1>Rivojlanish rejasi</h1><p class="muted">Frontend Developer yo‘nalishida bosqichma-bosqich o‘s.</p></div><span class="pill success-pill">Beginner path</span></div>
+        <div class="roadmap" id="roadmapList"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title-row"><div><div class="eyebrow">SHAXSIY SOZLAMALAR</div><h1>Sozlamalar</h1><p class="muted">Profil ma’lumotlaringni boshqar.</p></div></div>
+        <article class="panel settings-panel"><h2>Profil ma’lumotlari</h2><label>Ism va familiya<input id="settingsName" type="text" placeholder="Ismingiz"></label><label>Kasbiy yo‘nalish<select id="careerSelect"><option>Frontend Developer</option><option>Backend Developer</option><option>UI/UX Designer</option><option>Python Developer</option><option>Data Analyst</option></select></label><button class="primary-btn" id="saveSettings">O‘zgarishlarni saqlash</button></article>
+        <article class="panel settings-panel"><h2>Demo ma’lumotlari</h2><p class="muted">Sinov uchun kiritilgan ma’lumotlarni boshlang‘ich holatga qaytarish mumkin.</p><button class="danger-btn" id="resetDemo">Demo ma’lumotlarini tiklash</button></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
